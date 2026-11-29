@@ -324,7 +324,7 @@
   <main class="home" id="packageView" style="display:none">
     <section class="homehead"><div><div class="back-row"><button class="btn" id="backLevels">← Semua level</button><span class="eyebrow" id="levelEyebrow">日本語能力試験 N2</span></div><h1 id="levelTitle">Paket N2</h1><p id="levelCopy">Pilih paket ujian berdasarkan tahun dan periode. Semua bagian dikerjakan berurutan.</p></div></section>
     <div class="toolrow"><div class="sortbar" id="sortBar" role="group" aria-label="Urutkan paket"><span class="sortlabel">Urutkan</span><div class="sortseg"><button type="button" data-sort="az" aria-pressed="false">A–Z</button><button type="button" data-sort="za" aria-pressed="false">Z–A</button><button type="button" data-sort="newest" aria-pressed="false">Terbaru</button><button type="button" data-sort="oldest" aria-pressed="false">Terlama</button></div></div>
-    <div class="sortbar" id="segBar" role="group" aria-label="Pilih segmen"><span class="sortlabel">Segmen</span><div class="sortseg segseg"><button type="button" data-seg="kotoba" title="文字・語彙">Kotoba</button><button type="button" data-seg="bunpou" title="文法">Bunpou</button><button type="button" data-seg="dokkai" title="読解">Dokkai</button></div></div></div>
+    <div class="sortbar" id="segBar" role="group" aria-label="Pilih fukushuu"><span class="sortlabel">Fukushuu</span><div class="sortseg segseg"><button type="button" data-seg="kotoba" title="文字・語彙">Kotoba</button><button type="button" data-seg="bunpou" title="文法">Bunpou</button><button type="button" data-seg="dokkai" title="読解">Dokkai</button></div></div></div>
     <section class="package-grid" id="packageGrid"></section>
   </main>
 
@@ -644,7 +644,7 @@ function showResults(){stopExamTimer();const pack=pkg();if(!pack)return;const s=
       startExamTimer(0);renderQuiz();scrollTo({top:0})
     }
     function leaveQuiz(level){if(state.seg){const sec=segUI.section;state.seg=null;state.activeId=null;openSegPage(level,sec)}else renderPackages(level)}
-    window.__exitCopy=(()=>{const p=document.querySelector("#exitQuizModal .exit-warning p"),orig=p.innerHTML;return{segment(){p.innerHTML="<strong>Panah putar</strong>: hentikan latihan segmen ini dan kembali ke pengaturan. <strong>Buku</strong>: lanjut belajar. Latihan segmen tidak bisa dijeda."},reset(){p.innerHTML=orig}}})();
+    window.__exitCopy=(()=>{const p=document.querySelector("#exitQuizModal .exit-warning p"),orig=p.innerHTML;return{segment(){p.innerHTML="<strong>Panah putar</strong>: hentikan latihan fukushuu ini dan kembali ke pengaturan. <strong>Buku</strong>: lanjut belajar. Latihan fukushuu tidak bisa dijeda."},reset(){p.innerHTML=orig}}})();
     $("segBack").onclick=()=>renderPackages(segUI.level||state.activeLevel||"N2");
     $("segFrom").oninput=()=>{let f=Number($("segFrom").value);if(f>segUI.to)f=segUI.to;segUI.from=f;$("segFrom").value=f;paintSeg()};
     $("segTo").oninput=()=>{let t=Number($("segTo").value);if(t<segUI.from)t=segUI.from;segUI.to=t;$("segTo").value=t;paintSeg()};
